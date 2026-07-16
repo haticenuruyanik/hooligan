@@ -47,6 +47,40 @@ void loadFixtures(){
 	fclose(f);
 	printf("Fixtures loaded. Total : %d matches.\n" , fixture_count);
 }
+void addTeam(){
+	if (team_count >= MAX_TEAMS) {
+        printf("Maximum team limit reached!\n");
+    	} else {
+    	printf("Team name (max 20 characters): ");
+    	fgets(teams[team_count].name, 21, stdin);
+    
+    	int len = strlen(teams[team_count].name);
+    	if (len > 0 && teams[team_count].name[len-1] == '\n') { // son karater \n ise 20den kisa devam et 
+        teams[team_count].name[len-1] = 0;  
+    	} else {
+        	while(getchar() != '\n');  // 20 karater doldu ama enterlamadi, buffer temizle
+        	printf("Name too long! Max 20 characters.\n");
+       		return; 
+    	}
+    			
+    	team_count++;
+    	printf("Team added!\n");
+		}
+}
+
+void showStandings(){printf("\n%-20s %3s %3s %3s %3s %3s\n" , 
+		"TEAM" , "P" , "W" , "D" , "L" , "PTS");
+		printf("------------------------------\n");
+		
+		for(int i = 0 ; i<team_count ; i++){
+			printf("%-20s %3d %3d %3d %3d %3d \n" , 
+			teams[i].name,
+			teams[i].played,
+			teams[i].won,
+			teams[i].drawn,
+			teams[i].lost,
+			teams[i].points);
+		}}
 
 int main(){
 	int choice;
@@ -65,38 +99,10 @@ int main(){
 	choice = atoi(input); // sayiya donustur (atoi = ascii to int)
 	 
 	if (choice == 1){
-		 if (team_count >= MAX_TEAMS) {
-                printf("Maximum team limit reached!\n");
-            } else {
-    			printf("Team name (max 20 characters): ");
-    			fgets(teams[team_count].name, 21, stdin);
-    
-    			int len = strlen(teams[team_count].name);
-    			if (len > 0 && teams[team_count].name[len-1] == '\n') { // son karater \n ise 20den kisa devam et 
-        		teams[team_count].name[len-1] = 0;  
-    			} else {
-        			while(getchar() != '\n');  // 20 karater doldu ama enterlamadi, buffer temizle
-        			printf("Name too long! Max 20 characters.\n");
-       				continue; 
-    			}
-    			
-    team_count++;
-    printf("Team added!\n");
-}
+		addTeam();
+
 	}else if (choice == 2){
-		printf("\n%-20s %3s %3s %3s %3s %3s\n" , 
-		"TEAM" , "P" , "W" , "D" , "L" , "PTS");
-		printf("------------------------------\n");
-		
-		for(int i = 0 ; i<team_count ; i++){
-			printf("%-20s %3d %3d %3d %3d %3d \n" , 
-			teams[i].name,
-			teams[i].played,
-			teams[i].won,
-			teams[i].drawn,
-			teams[i].lost,
-			teams[i].points);
-		}
+		showStandings();
 	}else if(choice == 3){
 		printf("Exiting..\n");
 		break;
